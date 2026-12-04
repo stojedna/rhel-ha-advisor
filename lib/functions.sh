@@ -540,7 +540,7 @@ function coros_tkn {
   then
     echo "99999"
   else
-    grep -i 'token:' "$(sos_root "$1")/etc/corosync/corosync.conf" | awk '{print $2}' || true
+    grep -i 'token:' "$(sos_root "$1")/etc/corosync/corosync.conf" | cut -d: -f2 | awk '{print $1}' || true
   fi
 }
 
