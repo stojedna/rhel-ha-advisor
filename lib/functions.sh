@@ -266,7 +266,10 @@ function hwisazure {
 }
 
 function hwisazurebyos {
-  jq '.licenseType' "$(sos_root "$1")/sos_commands/azure/instance_metadata.json" | grep -ci 'RHEL_BYOS'
+  local byosltp byoscltp
+  byosltp=$(jq '.licenseType' "$(sos_root "$1")/sos_commands/azure/instance_metadata.json" | grep -ci 'RHEL_BYOS')
+  byoscltp=$(jq '.compute.licenseType' "$(sos_root "$1")/sos_commands/azure/instance_metadata.json" | grep -ci 'RHEL_BYOS')
+  sum=$((byosltp + byoscltp)) ; echo $sum
 }
 
 function hwisOpenStack {
@@ -869,7 +872,7 @@ function check_hardware_platform {
         check_pass "This is a Microsoft Azure virtual system"
       fi
       azebyos=$(hwisazurebyos "$sosreport_name")
-      if [ "$azebyos" -eq 1 ]
+      if [ "$azebyos" -ge 1 ]
       then
         check_pass "This is a BYOS based instance"
       else
