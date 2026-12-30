@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.4]
+
+### Fixed
+
+- Function coros_tkn was not capturing the token value when definied in some scenarios.
+- PAYG false positive when BYOS showed on .compute.licenseType.
+
 ## [1.1.3]
 
 ### Added

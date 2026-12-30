@@ -7,7 +7,7 @@
 # COPR: point SCM at this repo and set "Spec file" to packaging/rhel-ha-advisor.spec
 
 Name:           rhel-ha-advisor
-Version:        1.1.3
+Version:        1.1.4
 Release:        1%{?dist}
 Summary:        Review RHEL HA cluster sosreports offline
 
@@ -54,6 +54,6 @@ shellcheck --severity=error -x rhel-ha-advisor lib/functions.sh
 %{_datadir}/%{name}/lib/functions.sh
 
 %changelog
-* Thu Oct 22 2026 Javier Blanco <javier@jblanco.es> - 1.1.3
-- Update to 1.1.3; see CHANGELOG.md for details
+* Wed Dec 30 2026 Javier Blanco <javier@jblanco.es> - 1.1.4
+- Update to 1.1.4; see CHANGELOG.md for details
 
